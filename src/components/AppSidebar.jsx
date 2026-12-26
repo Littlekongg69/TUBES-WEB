@@ -10,12 +10,14 @@ import {
   LogOut,
   Moon,
   Sun,
+  ShieldCheck,
 } from "lucide-react";
 
 import "./AppSidebar.css";
 import { useTheme } from "../presentation/hooks/useTheme";
+import { container } from "../di/container";
 
-const menuItems = [
+const userMenuItems = [
   {
     label: "Beranda",
     path: "/dashboard",
@@ -51,6 +53,25 @@ const menuItems = [
 function AppSidebar() {
   const navigate = useNavigate();
   const { isDark, toggleDarkMode } = useTheme();
+
+  const currentUser = container.authLocalDataSource.getActiveSession();
+  const isAdmin = currentUser?.accessRole === "ADMIN";
+
+  const menuItems = isAdmin
+    ? [
+        ...userMenuItems,
+        {
+          label: "Admin",
+          path: "/admin",
+          icon: ShieldCheck,
+        },
+      ]
+    : userMenuItems;
+
+  const handleLogout = () => {
+    container.authRepository.clearSession();
+    navigate("/login", { replace: true });
+  };
 
   return (
     <aside className="app-sidebar" aria-label="Bilah sisi aplikasi">
@@ -102,7 +123,7 @@ function AppSidebar() {
         <button
           type="button"
           className="app-sidebar-logout"
-          onClick={() => navigate("/login")}
+          onClick={handleLogout}
         >
           <LogOut size={18} strokeWidth={2.1} aria-hidden="true" />
           <span>Keluar Akun</span>

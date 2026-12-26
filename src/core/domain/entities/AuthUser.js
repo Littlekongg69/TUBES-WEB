@@ -10,6 +10,7 @@ export class AuthUser {
     email,
     level = 1,
     role = "SQL Novice",
+    accessRole = "USER",
     xp = 0,
     streak = 1,
     token = "",
@@ -20,6 +21,7 @@ export class AuthUser {
     this.email = email;
     this.level = level;
     this.role = role;
+    this.accessRole = accessRole;
     this.xp = xp;
     this.streak = streak;
     this.token = token || `sq_token_${id}_${Date.now()}`;

@@ -39,5 +39,13 @@ export class AuthLocalDataSource {
       return false;
     }
   }
-}
 
+  clearActiveSession() {
+    try {
+      window.localStorage.removeItem(AUTH_STORAGE_KEY);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+}
