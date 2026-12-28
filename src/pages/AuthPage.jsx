@@ -55,10 +55,14 @@ function AuthPage({ initialMode = "login", onAuthSuccess }) {
         : await submitRegister(event);
 
     if (user) {
-      container.authRepository.saveSession(user);
-      onAuthSuccess?.(user);
-      navigate("/dashboard", { replace: true });
-    }
+  container.authRepository.saveSession(user);
+  onAuthSuccess?.(user);
+
+  navigate(
+    user.accessRole === "ADMIN" ? "/admin" : "/dashboard",
+    { replace: true }
+  );
+}
   };
 
   const curriculumTracks = [
