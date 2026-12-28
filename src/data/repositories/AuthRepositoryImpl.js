@@ -17,5 +17,8 @@ export class AuthRepositoryImpl extends IAuthRepository {
   saveSession(user) {
     return this.localDataSource.saveActiveSession(user);
   }
-}
 
+  clearSession() {
+    return this.localDataSource.clearActiveSession();
+  }
+}

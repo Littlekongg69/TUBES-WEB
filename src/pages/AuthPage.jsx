@@ -15,6 +15,7 @@ import {
 import "./AuthPage.css";
 import { useAuth } from "../presentation/hooks/useAuth";
 import { useTheme } from "../presentation/hooks/useTheme";
+import { container } from "../di/container";
 
 function AuthPage({ initialMode = "login", onAuthSuccess }) {
   const navigate = useNavigate();
@@ -54,9 +55,14 @@ function AuthPage({ initialMode = "login", onAuthSuccess }) {
         : await submitRegister(event);
 
     if (user) {
-      onAuthSuccess?.(user);
-      navigate("/dashboard", { replace: true });
-    }
+  container.authRepository.saveSession(user);
+  onAuthSuccess?.(user);
+
+  navigate(
+    user.accessRole === "ADMIN" ? "/admin" : "/dashboard",
+    { replace: true }
+  );
+}
   };
 
   const curriculumTracks = [
